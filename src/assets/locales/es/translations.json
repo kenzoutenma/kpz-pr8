@@ -1,5 +1,6 @@
 {
     "home": {
-        "greeting": "¡Hola, Mundo!"
+        "greeting": "¡Hola, Mundo!",
+        "hello": "¡Hola desde i18n! Idioma actual: {{language}}"
     }
 }
