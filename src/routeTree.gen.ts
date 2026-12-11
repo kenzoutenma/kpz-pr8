@@ -9,38 +9,91 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as OwnersIndexRouteImport } from './routes/owners.index'
+import { Route as OwnersNewRouteImport } from './routes/owners.new'
+import { Route as OwnersOwnerIdRouteImport } from './routes/owners/$ownerId'
 
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OwnersIndexRoute = OwnersIndexRouteImport.update({
+  id: '/owners/',
+  path: '/owners/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnersNewRoute = OwnersNewRouteImport.update({
+  id: '/owners/new',
+  path: '/owners/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnersOwnerIdRoute = OwnersOwnerIdRouteImport.update({
+  id: '/owners/$ownerId',
+  path: '/owners/$ownerId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/owners/$ownerId': typeof OwnersOwnerIdRoute
+  '/owners/new': typeof OwnersNewRoute
+  '/owners/': typeof OwnersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/owners/$ownerId': typeof OwnersOwnerIdRoute
+  '/owners/new': typeof OwnersNewRoute
+  '/owners': typeof OwnersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/owners/$ownerId': typeof OwnersOwnerIdRoute
+  '/owners/new': typeof OwnersNewRoute
+  '/owners/': typeof OwnersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/login' | '/owners/$ownerId' | '/owners/new' | '/owners/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/login' | '/owners/$ownerId' | '/owners/new' | '/owners'
+  id:
+    | '__root__'
+    | '/'
+    | '/login'
+    | '/owners/$ownerId'
+    | '/owners/new'
+    | '/owners/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LoginRoute: typeof LoginRoute
+  OwnersOwnerIdRoute: typeof OwnersOwnerIdRoute
+  OwnersNewRoute: typeof OwnersNewRoute
+  OwnersIndexRoute: typeof OwnersIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +101,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/owners/': {
+      id: '/owners/'
+      path: '/owners'
+      fullPath: '/owners/'
+      preLoaderRoute: typeof OwnersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/owners/new': {
+      id: '/owners/new'
+      path: '/owners/new'
+      fullPath: '/owners/new'
+      preLoaderRoute: typeof OwnersNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/owners/$ownerId': {
+      id: '/owners/$ownerId'
+      path: '/owners/$ownerId'
+      fullPath: '/owners/$ownerId'
+      preLoaderRoute: typeof OwnersOwnerIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LoginRoute: LoginRoute,
+  OwnersOwnerIdRoute: OwnersOwnerIdRoute,
+  OwnersNewRoute: OwnersNewRoute,
+  OwnersIndexRoute: OwnersIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
