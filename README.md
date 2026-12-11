@@ -48,12 +48,12 @@ pnpm dev
 
 ## 5. З'єднання з бекендом
 
-Адреса API задана в `.env`: `VITE_API_URL="http://localhost:4000"` — це [se-backend-boilerplate](https://github.com/University-of-Intelligent-Technologies/se-backend-boilerplate), його маршрути починаються з `/v1`. Щоб змінити адресу лише у себе, створіть поруч файл `.env.local` з рядком `VITE_API_URL=...` (він у `.gitignore`) і перезапустіть `pnpm dev`.
+Адреса API задана в `.env`: `VITE_API_BASE_URL="http://localhost:4000/v1"` — це [se-backend-boilerplate](https://github.com/University-of-Intelligent-Technologies/se-backend-boilerplate), його маршрути починаються з `/v1`. Щоб змінити адресу лише у себе, створіть поруч файл `.env.local` з рядком `VITE_API_BASE_URL=...` (він у `.gitignore`) і перезапустіть `pnpm dev`.
 
 Вхід і запит із токеном:
 
 ```ts
-const api = import.meta.env.VITE_API_URL;
+const api = import.meta.env.VITE_API_BASE_URL;
 
 const login = await fetch(`${api}/v1/auth/login`, {
 	method: "POST",
@@ -121,7 +121,7 @@ git commit -m "fix: show an error when login fails"
 - **`WARN Unsupported engine: wanted: {"node":">=22.13"}`** — стара версія Node: встановіть Node 24 LTS, відкрийте новий термінал, перевірте `node -v`, потім знову `pnpm install`.
 - **`Error: Port 5173 is already in use`** — уже запущено інший `pnpm dev` (можливо, в іншому вікні); закрийте його або запустіть `pnpm dev --port 5174`.
 - **Коміт відхилено (`husky - commit-msg script failed`)** — повідомлення не у форматі `тип: опис`, див. розділ 8.
-- **Запити до API падають** — запущено бекенд? Збігається порт у `VITE_API_URL`? Після зміни `.env`/`.env.local` перезапустіть `pnpm dev`.
+- **Запити до API падають** — запущено бекенд? Збігається порт у `VITE_API_BASE_URL`? Після зміни `.env`/`.env.local` перезапустіть `pnpm dev`.
 
 ## 11. Чим цей форк відрізняється від оригіналу
 
@@ -131,7 +131,7 @@ git commit -m "fix: show an error when login fails"
 - прибрано інтерактивний майстер commitizen із git-хука (на Windows блокував коміти); commitlint лишився;
 - nginx у Docker-образі віддає `index.html` для адрес застосунку і 404 для відсутніх файлів збірки;
 - плагін TanStack Router стоїть перед `react()`; `routeTree.gen.ts` збережено у форматі генератора, тож він не «змінюється» після першого запуску;
-- типи `.env` відповідають самому `.env`; додано `VITE_API_URL` для бекенду курсу;
+- типи `.env` відповідають самому `.env`; додано `VITE_API_BASE_URL` для бекенду курсу;
 - ESLint: увімкнено всі рекомендовані правила доступності (jsx-a11y); прибрано невикористаний `tailwind.config.js`;
 - виправлено налаштування Vitest і додано приклад unit-тесту; конфігурації дебагу для VS Code;
 - зафіксовано версії Node (`engines`, `.nvmrc`) і pnpm (`packageManager`).
