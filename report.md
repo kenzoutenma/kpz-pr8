@@ -1,7 +1,10 @@
 # ЛР 8–9 — Full-stack інтеграція: UI ветеринарної клініки
 
 Клієнт на базі `vite-react-boilerplate` для REST API з ЛР5–6 (`kpz-pr4`, Express + TypeORM, `http://localhost:4000/v1`).
-Сутність — **власник тварин (`Owner`)**: `fullName`, `phone` (унік.), `email` (унік., необов'язковий), `address`.
+Дві пов'язані сутності (1:N — у власника багато тварин):
+
+- **власник (`Owner`)**: `fullName`, `phone` (унік.), `email` (унік., необов'язковий), `address`;
+- **тварина (`Pet`)**: `name`, `species`, `breed`, `birthDate`, `sex` (`M`/`F`), `chipNumber` (унік.), `ownerId` → `Owner`.
 
 ## Реалізований функціонал
 
@@ -10,6 +13,9 @@
 | Список власників  | `/owners`          | таблиця з API, індикатор завантаження, видалення з підтвердженням         |
 | Створення         | `/owners/new`      | форма React Hook Form + Zod, помилки сервера (напр. 409 дубль телефону)   |
 | Редагування       | `/owners/$ownerId` | та сама форма, заповнена даними з `GET /owners/:id`, зберігає через PATCH |
+| Список тварин     | `/pets`            | таблиця з API, власник — посилання на його сторінку, видалення            |
+| Створення тварини | `/pets/new`        | форма з випадним списком власників (`useOwners`), Zod-валідація           |
+| Редагування       | `/pets/$petId`     | та сама форма, заповнена з `GET /pets/:id`, можна змінити власника         |
 | Логін (опційно)   | `/login`           | `POST /auth/login`, JWT у Zustand (зберігається в localStorage), Log out  |
 
 Структура:
@@ -22,8 +28,9 @@ src/features/owners/schema.ts        Zod-схема форми
 src/features/owners/api.ts           запити + хуки TanStack Query
 src/features/owners/components/OwnerForm.tsx    спільна форма для створення й редагування
 src/features/owners/pages/           OwnersListPage, OwnerCreatePage, OwnerEditPage
+src/features/pets/                   те саме для тварин: types, schema, api, PetForm, pages
 src/features/auth/                   useLogin + LoginPage
-src/routes/                          owners.index.tsx, owners.new.tsx, owners/$ownerId.tsx, login.tsx, __root.tsx
+src/routes/                          owners.*, owners/$ownerId.tsx, pets.*, pets/$petId.tsx, login.tsx, __root.tsx
 src/components/RootLayout.tsx        навігація + <Outlet />
 ```
 
@@ -147,6 +154,7 @@ export const ownerSchema = z.object({
 - **Формат відповіді бекенду.** API повертає `{ message, data }`, тому функції запитів беруть `response.data.data`. Оновлення — `PATCH`, а не `PUT`; id — числа.
 - **Порожній email.** Колонка `email` унікальна й nullable: порожній рядок `""` у двох власників дав би 409, тому форма надсилає `null`.
 - **Помилки сервера.** `getApiErrorMessage` дістає `errorMessage`, `errors` і `errorsValidation` з відповіді бекенду й показує їх під формою (напр. дубль телефону → 409).
+- **Зв'язок Pet → Owner.** API приймає `ownerId`, а повертає вкладений `owner`, тому `PetInput` має `ownerId: number`, а `Pet` — `owner?: Owner`. Власника обирають у `<select>` з даними `useOwners()` (`valueAsNumber`, порожній вибір → `NaN` → помилка Zod «Owner is required»). Мутації тварин інвалідують і кеш `owners`, бо в списку власників показано кількість тварин.
 - **Редагування без `useEffect`.** Форма монтується лише після завантаження власника, тому дані передаються через `defaultValues`, а не `useEffect` + `reset()`.
 - **`.env` з токеном не комітиться.** Шаблон — `.env.example`, сам `.env` додано в `.gitignore`. Токен бекенду живе 15 хв (`JWT_EXPIRATION`), тож для постійної роботи зручніше логін через `/login`.
 - **Бекенд не стартує на Node 26:** старий `jsonwebtoken` → `buffer-equal-constant-time` використовує видалений `SlowBuffer`. Бекенд запускається на Node 22 (`.nvmrc` у `kpz-pr4`).
