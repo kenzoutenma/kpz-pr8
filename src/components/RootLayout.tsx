@@ -10,6 +10,7 @@ export const RootLayout = (): FunctionComponent => {
 			<nav className="flex gap-4 p-4 bg-gray-800 text-white [&_.active]:font-bold">
 				<Link to="/">Home</Link>
 				<Link to="/owners">Owners</Link>
+				<Link to="/pets">Pets</Link>
 				<span className="ml-auto" />
 				{token ? (
 					<button
