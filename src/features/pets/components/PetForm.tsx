@@ -58,6 +58,9 @@ export const PetForm = ({
 		});
 	};
 
+	if (ownersLoading)
+		return <div className="animate-pulse">Loading owners...</div>;
+
 	return (
 		<form
 			noValidate
@@ -106,15 +109,12 @@ export const PetForm = ({
 					Owner
 				</label>
 				<select
-					disabled={ownersLoading}
 					id="ownerId"
 					{...register("ownerId", { valueAsNumber: true })}
 					aria-invalid={Boolean(errors.ownerId)}
 					className={inputClass}
 				>
-					<option value="">
-						{ownersLoading ? "Loading owners…" : "Select…"}
-					</option>
+					<option value="">Select…</option>
 					{owners?.map((owner) => (
 						<option key={owner.id} value={owner.id}>
 							{owner.fullName}
