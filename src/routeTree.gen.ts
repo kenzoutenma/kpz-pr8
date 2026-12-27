@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PetsIndexRouteImport } from './routes/pets.index'
 import { Route as OwnersIndexRouteImport } from './routes/owners.index'
+import { Route as PetsNewRouteImport } from './routes/pets.new'
+import { Route as PetsPetIdRouteImport } from './routes/pets/$petId'
 import { Route as OwnersNewRouteImport } from './routes/owners.new'
 import { Route as OwnersOwnerIdRouteImport } from './routes/owners/$ownerId'
 
@@ -25,9 +28,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PetsIndexRoute = PetsIndexRouteImport.update({
+  id: '/pets/',
+  path: '/pets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OwnersIndexRoute = OwnersIndexRouteImport.update({
   id: '/owners/',
   path: '/owners/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PetsNewRoute = PetsNewRouteImport.update({
+  id: '/pets/new',
+  path: '/pets/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PetsPetIdRoute = PetsPetIdRouteImport.update({
+  id: '/pets/$petId',
+  path: '/pets/$petId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OwnersNewRoute = OwnersNewRouteImport.update({
@@ -46,14 +64,20 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/owners/$ownerId': typeof OwnersOwnerIdRoute
   '/owners/new': typeof OwnersNewRoute
+  '/pets/$petId': typeof PetsPetIdRoute
+  '/pets/new': typeof PetsNewRoute
   '/owners/': typeof OwnersIndexRoute
+  '/pets/': typeof PetsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/owners/$ownerId': typeof OwnersOwnerIdRoute
   '/owners/new': typeof OwnersNewRoute
+  '/pets/$petId': typeof PetsPetIdRoute
+  '/pets/new': typeof PetsNewRoute
   '/owners': typeof OwnersIndexRoute
+  '/pets': typeof PetsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,20 +85,42 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/owners/$ownerId': typeof OwnersOwnerIdRoute
   '/owners/new': typeof OwnersNewRoute
+  '/pets/$petId': typeof PetsPetIdRoute
+  '/pets/new': typeof PetsNewRoute
   '/owners/': typeof OwnersIndexRoute
+  '/pets/': typeof PetsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/owners/$ownerId' | '/owners/new' | '/owners/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/owners/$ownerId'
+    | '/owners/new'
+    | '/pets/$petId'
+    | '/pets/new'
+    | '/owners/'
+    | '/pets/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/owners/$ownerId' | '/owners/new' | '/owners'
+  to:
+    | '/'
+    | '/login'
+    | '/owners/$ownerId'
+    | '/owners/new'
+    | '/pets/$petId'
+    | '/pets/new'
+    | '/owners'
+    | '/pets'
   id:
     | '__root__'
     | '/'
     | '/login'
     | '/owners/$ownerId'
     | '/owners/new'
+    | '/pets/$petId'
+    | '/pets/new'
     | '/owners/'
+    | '/pets/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -82,7 +128,10 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   OwnersOwnerIdRoute: typeof OwnersOwnerIdRoute
   OwnersNewRoute: typeof OwnersNewRoute
+  PetsPetIdRoute: typeof PetsPetIdRoute
+  PetsNewRoute: typeof PetsNewRoute
   OwnersIndexRoute: typeof OwnersIndexRoute
+  PetsIndexRoute: typeof PetsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -101,11 +150,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pets/': {
+      id: '/pets/'
+      path: '/pets'
+      fullPath: '/pets/'
+      preLoaderRoute: typeof PetsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/owners/': {
       id: '/owners/'
       path: '/owners'
       fullPath: '/owners/'
       preLoaderRoute: typeof OwnersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pets/new': {
+      id: '/pets/new'
+      path: '/pets/new'
+      fullPath: '/pets/new'
+      preLoaderRoute: typeof PetsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pets/$petId': {
+      id: '/pets/$petId'
+      path: '/pets/$petId'
+      fullPath: '/pets/$petId'
+      preLoaderRoute: typeof PetsPetIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/owners/new': {
@@ -130,7 +200,10 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   OwnersOwnerIdRoute: OwnersOwnerIdRoute,
   OwnersNewRoute: OwnersNewRoute,
+  PetsPetIdRoute: PetsPetIdRoute,
+  PetsNewRoute: PetsNewRoute,
   OwnersIndexRoute: OwnersIndexRoute,
+  PetsIndexRoute: PetsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
